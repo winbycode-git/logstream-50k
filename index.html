@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K (Lite) — Virtualized Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>LOGSTREAM 50K</h1>
+    </div>
+
+    <div class="filters" role="group" aria-label="Severity Filters">
+      <button type="button" class="filter-btn active" data-level="ALL">ALL</button>
+      <button type="button" class="filter-btn" data-level="INFO">INFO</button>
+      <button type="button" class="filter-btn" data-level="WARN">WARN</button>
+      <button type="button" class="filter-btn" data-level="ERROR">ERROR</button>
+      <button type="button" class="filter-btn" data-level="DEBUG">DEBUG</button>
+    </div>
+
+    <div class="search-group">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search keyword or /regex/..."
+        autocomplete="off"
+      />
+      <label class="regex-toggle" title="Toggle Regex Mode">
+        <input type="checkbox" id="regex-mode" />
+        <span>.*</span>
+      </label>
+      <span id="match-counter" class="match-counter">0 / 0</span>
+      <button type="button" id="prev-match" title="Previous Match">↑</button>
+      <button type="button" id="next-match" title="Next Match">↓</button>
+    </div>
+
+    <button type="button" id="stream-toggle" class="stream-btn">Pause Stream</button>
+  </header>
+
+  <section class="stats-bar">
+    <div class="stat">TOTAL LOGS: <strong id="stat-total">0</strong></div>
+    <div class="stat">FILTERED: <strong id="stat-filtered">0</strong></div>
+    <div class="stat">ACTIVE DOM NODES: <strong id="stat-dom">0</strong> / 60</div>
+    <div class="stat">RATE: <strong id="stat-rate">25 logs/s</strong></div>
+  </section>
+
+  <main id="viewport" class="viewport" tabindex="0">
+    <div id="spacer" class="spacer">
+      <div id="pool-container" class="pool-container"></div>
+    </div>
+  </main>
+
+  <button type="button" id="jump-latest" class="jump-latest hidden">
+    ↓ Jump to Latest
+  </button>
+
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
