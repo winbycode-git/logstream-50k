@@ -4,7 +4,7 @@ A high-performance browser log inspector built in pure Vanilla HTML, CSS, and Ja
 
 ## Live Demo & Screenshot
 
-* **Live Demo:** https://github.io
+* **Live Demo:** https://winbycode-git.github.io/logstream-50k/
 * **Screenshot:**
 
 ![LogStream 50K Demo](./screenshot.png)
